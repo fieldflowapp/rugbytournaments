@@ -85,7 +85,7 @@ function initialStandings() {
     const candidates = placements.map(group => group[rank]);
     if (candidates.some(place => !place)) return [];
     if (candidates.some(place => place.pending)) return [{pending:'Sorteo de grupo pendiente'}, {pending:'Sorteo de grupo pendiente'}];
-    return ranked(candidates.map(place => place.row), (a, b) => compareStats(a, b, new Map(), drawKey));
+    return ranked(candidates.map(place => place.row), (a, b) => compareStats(a, b, new Map(), drawKey)).slice(0, 2);
   }
   const semi1 = [placements[0][0], placements[3][0]];
   const semi2 = [placements[1][0], placements[2][0]];
