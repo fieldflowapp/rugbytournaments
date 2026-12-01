@@ -1,0 +1,14 @@
+create table public.cda_2026_editors (user_id uuid primary key references auth.users(id) on delete cascade);
+alter table public.cda_2026_editors enable row level security;
+revoke all on public.cda_2026_editors from public,anon,authenticated;
+grant select on public.cda_2026_editors to authenticated;
+create policy own_membership on public.cda_2026_editors for select to authenticated using (user_id=(select auth.uid()));
+insert into public.cda_2026_editors select user_id from public.system_admins where role='super_admin';
+create table public.cda_2026_records (id text primary key, data jsonb not null default '{}' check(jsonb_typeof(data)='object'), revision integer not null default 0);
+insert into public.cda_2026_records(id) select generate_series(0,16)::text union all select unnest(array['drawOrder','silverDrawOrder','bronzeDrawOrder']);
+alter table public.cda_2026_records enable row level security;
+revoke all on public.cda_2026_records from public,anon,authenticated;
+grant select on public.cda_2026_records to anon,authenticated;
+grant update(data,revision) on public.cda_2026_records to authenticated;
+create policy public_fixture on public.cda_2026_records for select to anon,authenticated using(true);
+create policy edit_fixture on public.cda_2026_records for update to authenticated using(exists(select 1 from public.cda_2026_editors)) with check(exists(select 1 from public.cda_2026_editors));
