@@ -1,5 +1,5 @@
 (() => {
-  if (window.top !== window.self) return;
+  if (window.top !== window.self || new URLSearchParams(location.search).get('prueba') === '1') return;
   const {app, icon} = document.currentScript.dataset;
   const installed = () => matchMedia('(display-mode: standalone)').matches || navigator.standalone === true;
   const ios = /iPad|iPhone|iPod/.test(navigator.userAgent) || (navigator.platform === 'MacIntel' && navigator.maxTouchPoints > 1);

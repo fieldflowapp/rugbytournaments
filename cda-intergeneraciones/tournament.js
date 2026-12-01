@@ -119,6 +119,7 @@ const fixtures=[...original.querySelectorAll('.round article,.final')].map((el,i
 });
 function publicView(){
  const doc=parse();
+ if (typeof simulation !== 'undefined' && simulation && !doc.querySelector('header').textContent.includes('TORNEO DE PRUEBA')) { const banner=doc.createElement('strong'); banner.textContent='TORNEO DE PRUEBA · Resultados simulados'; doc.querySelector('header').prepend(banner); }
  const games=[...doc.querySelectorAll('.round article,.final')];
  const groups=games.slice(0,12);
  const rounds=[...doc.querySelectorAll('.round')];

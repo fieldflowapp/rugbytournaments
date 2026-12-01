@@ -21,7 +21,7 @@ const $=id=>document.getElementById(id);
 const base=JSON.parse($('base').textContent);
 </script><script src="connection.js"></script><script src="tournament.js"></script><script>
 async function writeRecord(id,data,revision){
- const saved=await request('/rest/v1/cda_2026_records?id=eq.'+encodeURIComponent(id)+'&revision=eq.'+revision,{method:'PATCH',headers:{Prefer:'return=representation'},body:JSON.stringify({data,revision:revision+1})});
+ const saved=await request(recordsPath+'?id=eq.'+encodeURIComponent(id)+'&revision=eq.'+revision,{method:'PATCH',headers:{Prefer:'return=representation'},body:JSON.stringify({data,revision:revision+1})});
  await refresh();render();
  if(!saved.length)throw Error('Otro encargado modificó este registro. Revisa la versión actualizada.');
 }
