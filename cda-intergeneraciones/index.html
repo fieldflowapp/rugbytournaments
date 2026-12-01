@@ -138,7 +138,7 @@ async function sync(){
    lastRevision=version;
   }
   status.textContent='Resultados en línea · Actualización automática';
- }catch{status.textContent='Sin conexión al torneo · Reintentando…'}
+ }catch(error){console.error('Actualización CDA:',error.message);status.textContent='No se pudo actualizar · Reintentando…'}
  setTimeout(sync,15000);
 }
 sync();
