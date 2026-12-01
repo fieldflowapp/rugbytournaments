@@ -1,0 +1,25 @@
+{
+  "id": "./admin.html",
+  "name": "FF Admin",
+  "short_name": "FF Admin",
+  "lang": "es-CL",
+  "start_url": "./admin.html",
+  "scope": "./admin.html",
+  "display": "standalone",
+  "background_color": "#064485",
+  "theme_color": "#064485",
+  "icons": [
+    {
+      "src": "./icons/admin-192.png",
+      "sizes": "192x192",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "./icons/admin-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any"
+    }
+  ]
+}
