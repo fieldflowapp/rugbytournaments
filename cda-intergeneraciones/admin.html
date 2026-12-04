@@ -31,7 +31,10 @@ const stamp=r=>JSON.stringify([r.teams,r.result,r.drops]);
 function render(time=$('match').value, refreshId=null){
  const times=[...new Set(fixtures.map(gameTime))].sort();
  if(!times.includes(time))time=times[0];
- $('match').replaceChildren(...times.map(t=>new Option(t,t)));
+ $('match').replaceChildren(...times.map(t=>{
+   const titles=fixtures.filter(f=>f.final && gameTime(f)===t).map(f=>f.label);
+   return new Option([t,...titles].join(' · '),t);
+ }));
  $('match').value=time;$('next').disabled=time===times.at(-1);
  const {doc,pairings}=publicView(), container=$('games');
  const active=fixtures.filter(f=>gameTime(f)===time).sort((a,b)=>Number(gamePitch(a))-Number(gamePitch(b))||a.id-b.id);
